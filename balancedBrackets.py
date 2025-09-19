@@ -5,23 +5,23 @@ i.e. has the same number of opening brackets to closing brackets of the same typ
 '''
 
 # create a node class
-def Node():
+class Node():
     def __init__(self, bracket):
-        bracket = self.bracket
+        self.bracket = bracket
         self.previous = None
     
 # create a stack class
-def BracketStack():
+class BracketStack():
     def __init__(self):
         self.top = None
 
     # push to stack
     def pusher(self, bracket):
         if self.top == None: 
-            self.top = Node(self.bracket)
+            self.top = Node(bracket)
         else: 
             current = self.top
-            self.top = Node(self.bracket)
+            self.top = Node(bracket)
             self.top.previous = current
 
     def pop(self):
@@ -36,13 +36,12 @@ def BracketStack():
 ##########################################
 
 string = '([])(){}(())()()'
-print(string)
+# print(string)
+
 
 bracketString = BracketStack()
 print(bracketString)
 
-# why is the push method not available? 
-print(dir(bracketString))
 
 for i in range(len(string)):
     print(string[i])
